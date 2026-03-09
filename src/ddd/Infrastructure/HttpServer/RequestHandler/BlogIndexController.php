@@ -2,7 +2,6 @@
 
 namespace pascualmg\cohete\ddd\Infrastructure\HttpServer\RequestHandler;
 
-use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
