@@ -2,7 +2,6 @@
 
 namespace pascualmg\cohete\ddd\Infrastructure\HttpServer\RequestHandler;
 
-use pascualmg\cohete\ddd\Domain\Entity\Comment\Comment;
 use pascualmg\cohete\ddd\Domain\Entity\CommentRepository;
 use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
