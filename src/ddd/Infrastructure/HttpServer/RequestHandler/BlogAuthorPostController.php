@@ -10,12 +10,15 @@ use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Slug;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
 use Psr\Http\Message\ResponseInterface;
+use pascualmg\cohete\ddd\Infrastructure\HttpServer\RequestHandler\Trait\DetectLangTrait;
 use Psr\Http\Message\ServerRequestInterface;
 use React\Http\Message\Response;
 use React\Promise\PromiseInterface;
 
 class BlogAuthorPostController implements HttpRequestHandler
 {
+    use DetectLangTrait;
+
     public function __construct(
         private readonly PostRepository $postRepository,
         private readonly CommentRepository $commentRepository,
@@ -50,16 +53,6 @@ class BlogAuthorPostController implements HttpRequestHandler
             },
             fn (\Throwable $e) => new Response(500, ['Content-Type' => 'text/plain'], $e->getMessage())
         );
-    }
-
-    private function detectLang(ServerRequestInterface $request): string
-    {
-        $accept = $request->getHeaderLine('Accept-Language');
-        if (!$accept) return 'es';
-        $primary = strtolower(substr($accept, 0, 2));
-        if ($primary === 'es') return 'es';
-        if ($primary === 'en' || str_contains(strtolower($accept), 'en')) return 'en';
-        return 'es';
     }
 
     private function renderHtml(Post $post, array $comments, ServerRequestInterface $request, string $authorSlug, string $lang = 'es'): ResponseInterface
