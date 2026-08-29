@@ -562,6 +562,9 @@ vendor/bin/phinx status         # Ver estado
 vendor/bin/phinx rollback       # Rollback última
 #+end_src
 
+Los datos de prueba (fixtures) son generados usando la librería Faker.
+El comando `make fixtures` ejecuta el seeder =PostSeeder=, el cual crea 100 posts ficticios en la base de datos (con UUID, titulares, contenido HTML, autores y fechas aleatorias) listos para ser consumidos por la API.
+
 * Makefile
 
 #+begin_src bash
