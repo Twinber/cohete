@@ -41,6 +41,10 @@ class BlogIndexController implements HttpRequestHandler
 
     private function renderHtml(array $posts, string $lang = 'es'): string
     {
+        usort($posts, function (Post $a, Post $b) {
+            return $b->datePublished->getDatetimeImmutable() <=> $a->datePublished->getDatetimeImmutable();
+        });
+
         $cards = '';
         foreach ($posts as $post) {
             $title = htmlspecialchars((string)$post->headline, ENT_QUOTES, 'UTF-8');

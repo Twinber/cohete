@@ -8,7 +8,7 @@ use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
 use Psr\Log\LoggerInterface;
 
-readonly class PostCreator
+class PostCreator
 {
     public function __construct(
         private PostRepository $postRepository,
